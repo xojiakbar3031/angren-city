@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angren City | 3D taqdimot (konsept)</title>
+<meta name="description" content="Angren City turar joy massivi uchun 3D sayt konsepti. Rasmiy sayt emas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3c79b">
+<meta property="og:title" content="Angren City | 3D taqdimot (konsept)">
+<meta property="og:description" content="Shahar skrollda qavatma-qavat quriladi. Konsept, rasmiy sayt emas.">
+<meta property="og:image" content="https://xojiakbar3031.github.io/angren-city/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="brand"><a class="logo" href="#top">Angren City</a><span class="tagc">Konsept, rasmiy sayt emas</span></div>
+  <button class="cta" data-go="pick">Uy tanlash</button>
+</header>
+<main id="top">
+  <section class="stage">
+    <div class="pin">
+      <canvas id="gl" aria-label="Angren City massivining 3D modeli"></canvas>
+      <div class="ch hero" data-a="-1" data-b="0.045">
+        <h1>Angren City</h1>
+        <p>Ohangaron vodiysida 35 gektarlik yangi turar joy massivi. Pastga tushing, shahar ko‘z oldingizda quriladi.</p>
+      </div>
+      <div class="ch plan" data-a="0.1" data-b="0.19"><h2>Avval 35 gektar chizmada</h2></div>
+      <div class="ch grow" data-a="0.2" data-b="0.45">
+        <dl><div><dd id="cH">0</dd><dt>uy</dt></div><div><dd id="cF">0</dd><dt>qavatgacha</dt></div><div><dd id="cA">0</dd><dt>xonadon</dt></div></dl>
+      </div>
+      <div class="ch near" data-a="0.49" data-b="0.63"><h2>Maktab, bog‘cha va klinika massivning ichida</h2></div>
+      <div class="ch night" data-a="0.71" data-b="0.83"><h2>2 810 xonadondan biri sizniki</h2></div>
+      <div class="labels" aria-hidden="true"></div>
+      <div class="pick" inert>
+        <h2>Uyni tanlang</h2>
+        <p class="hint">Sahnadagi istalgan uyni bosing.</p>
+        <div class="sel">
+          <p class="bname"><strong id="bN"></strong><span id="bF"></span></p>
+          <label class="fl"><span>Qavat <output id="fO"></output></span><input id="fR" type="range" min="1" max="16" step="1" value="8"></label>
+          <div class="seg" id="side" role="group" aria-label="Deraza tomoni"></div>
+          <button class="btn" id="look">Derazadan qarash</button>
+          <div class="rooms"><div class="seg" id="rm" role="group" aria-label="Xonalar soni"><button data-r="1" aria-pressed="false">1 xona</button><button data-r="2" aria-pressed="true">2 xona</button><button data-r="3" aria-pressed="false">3 xona</button></div><div id="planSvg"></div><p class="area" id="area"></p></div>
+          <button class="btn ghost" id="ask">Shu xonadon haqida so‘rash</button>
+          <p class="note" role="status"></p>
+        </div>
+      </div>
+      <div class="time" inert role="group" aria-label="Kun vaqti"><button data-t="1" aria-pressed="true">Kunduz</button><button data-t="2" aria-pressed="false">Oqshom</button><button data-t="4" aria-pressed="false">Tun</button></div>
+      <div class="win" aria-hidden="true"><i></i><i></i></div>
+      <p class="winlab"></p>
+      <button class="back" hidden>Shaharga qaytish</button>
+      <p class="load" role="status">Shahar yuklanmoqda</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><strong>Bu konsept sayt.</strong> Uylar soni, qavatlar, xonadonlar, maydon va ijtimoiy obyektlar <a href="https://www.spot.uz/oz/2024/12/14/angren-city/">Spot xabaridan</a> (2024-yil dekabr) olingan. Binolarning joylashuvi, ko‘rinishi, derazadan manzara va xona rejalari namunaviy.</p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+// node tools/pick.mjs <papka> <eni>x<bo'yi> — uy tanlash va derazadan qarashni tekshiradi
+import p from 'puppeteer-core';import{pathToFileURL}from'node:url';const[out,size]=process.argv.slice(2),[w,h]=size.split('x').map(Number),W=n=>new Promise(r=>setTimeout(r,n));
+const b=await p.launch({executablePath:process.env.LOCALAPPDATA+'/Google/Chrome/Application/chrome.exe',headless:true,args:['--ignore-gpu-blocklist','--use-angle=d3d11','--enable-gpu']});
+try{const g=await b.newPage();g.on('pageerror',e=>console.log('PAGEERR',e.message));g.on('console',m=>m.type()=='error'&&console.log(m.text()));await g.setViewport({width:w,height:h,isMobile:w<700,hasTouch:w<700});await g.goto(pathToFileURL('dist/index.html').href);await g.waitForSelector('body.ready');
+await g.evaluate(()=>{const s=document.querySelector('.stage');scrollTo({top:(s.offsetHeight-innerHeight)*.96,behavior:'instant'})});await W(2200);const snap=n=>g.screenshot({path:`${out}/p${w}_${n}.jpg`,type:'jpeg'});
+await g.mouse.click(w*(w<700?.5:.36),h*(w<700?.4:.55));await W(2800);console.log(w,await g.$eval('#bN',e=>e.textContent),await g.$eval('#bF',e=>e.textContent));await snap('sel');
+await g.$eval('#fR',e=>{e.value=e.max;e.dispatchEvent(new Event('input'))});await g.click('#look');await W(3200);await snap('view');console.log(await g.$eval('.winlab',e=>e.textContent));
+await g.click('.time [data-t="4"]');await W(2500);await snap('viewnight');await g.click('.time [data-t="2"]');await g.$$eval('#side button',b=>b[1].click());await W(2800);await snap('view2');
+await g.click('.back');await W(2500);await g.click('#rm [data-r="3"]');await g.click('#ask');console.log(await g.$eval('.note',e=>e.textContent),'overflow',await g.evaluate(()=>document.documentElement.scrollWidth-innerWidth));await snap('back');}finally{await b.close()}
